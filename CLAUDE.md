@@ -28,7 +28,7 @@ Le dossier est dans Dropbox, par choix. `node_modules/` et `.quartz/` (plugins) 
 
 Il n'y a ni tests ni lint. Une fois Quartz installé :
 - `npx quartz build --serve` : construit le site et le sert en local pour vérifier ;
-- `npx quartz sync` : commit + push, ce qui déclenche la reconstruction par GitHub Actions. Cette commande n'a pas encore été vérifiée en v5 (voir le point 2 de « Points à vérifier »).
+- `npx quartz sync` : commit + push, ce qui déclenche la reconstruction par GitHub Actions. Vérifié en v5 le 2026-12-03 (voir le point 2 de « Points à vérifier »). `-m "message"` remplace le message par défaut. Pour suivre le déploiement : `gh run list -R psand72/krimpa`. Sans `-R`, `gh` interroge le remote `upstream` (`jackyzha0/quartz`).
 
 ## Objectif
 
@@ -155,7 +155,7 @@ Convention :
 
 Ces points viennent de la documentation v4 ou de connaissances non retestées en v5 :
 1. ~~`templates` est-il dans `ignorePatterns` par défaut ?~~ **Vérifié (v5.2.2)** : oui, dans `quartz.config.default.yaml` et dans le modèle `obsidian`. Le build de test n'a lu que `content/index.md`.
-2. `npx quartz sync` existe-t-il toujours et fait-il commit + push ?
+2. ~~`npx quartz sync` existe-t-il toujours et fait-il commit + push ?~~ **Vérifié le 2026-12-03** : oui. Il fait commit, pull de `origin v5`, puis push. Le workflow « Deploy Quartz site to GitHub Pages » s'est ensuite exécuté avec succès.
 3. ~~Le workflow de déploiement GitHub Pages recommandé par la documentation officielle.~~ **Fait** : repris tel quel depuis `docs/hosting.md`.
 4. ~~Le wikilink échappé `[[fiche\|alias]]` dans un tableau s'affiche-t-il correctement ?~~ **Vérifié au build** : oui, le lien est correct et l'alias s'affiche.
 5. ~~Une balise `<iframe>` écrite dans une fiche Markdown est-elle conservée ?~~ **Vérifié au build** : oui. Son `src` est réécrit comme un lien interne (voir « Pages HTML »).
