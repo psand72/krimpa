@@ -96,7 +96,8 @@ Ne pas retirer ces deux exclusions. `draft: true` ne suffit pas pour un contenu 
 ## Apparence du site
 
 Choix validés par l'utilisateur le 2026-11-26, après essai en local :
-- **thème** : plugin `@quartz-themes/core` avec `theme: AnuPpuccin` (palette pastel Catppuccin), dans `quartz.config.yaml`. Il est téléchargé au build et mis en cache dans `.quartz-cache/`. Avec ce plugin actif, `theme.colors` n'a presque aucun effet (`docs/configuration.md`) ;
+- **thème** : plugin `@quartz-themes/core` avec `theme: AnuPpuccin/AnuPpuccin` (palette pastel Catppuccin), dans `quartz.config.yaml`. Il est téléchargé au build et mis en cache dans `.quartz-cache/`. Avec ce plugin actif, `theme.colors` n'a presque aucun effet (`docs/configuration.md`) ;
+  - le thème est désigné par son dépôt GitHub (forme `owner/repo`, prévue par le README du plugin v3.2.1) et non par son nom. Le 2026-12-02, AnuPpuccin a été retiré du registre des thèmes Obsidian (`community-css-themes.json`), et son dépôt est passé de `anubisnekhet/AnuPpuccin` à `AnuPpuccin/AnuPpuccin`. Avec `theme: AnuPpuccin`, le plugin était ignoré au build. Le CSS de la version 1.5.1 téléchargé depuis le nouveau dépôt est identique à celui de la version 1.5.0 validée (vérifié le 2026-12-03) ;
 - **largeurs**, dans `quartz/styles/custom.scss`. Ce fichier n'est pas dans une cascade layer, donc il l'emporte sur les styles de Quartz et du thème :
   - colonnes latérales à 300 px au lieu de 320 px, sur ordinateur et tablette seulement ;
   - page à 1 900 px au plus, au lieu de 1 500 px (`base.scss`) ;
