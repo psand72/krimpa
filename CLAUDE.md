@@ -144,10 +144,11 @@ Si un fichier apparaît, proposer de le compresser (JPEG ou WebP pour une image)
 Le coffre est `content/` : Obsidian ouvre ce dossier, pas la racine du dépôt. Les noms de réglages ci-dessous viennent de l'aide officielle (obsidian.md/help, pages *Templates*, *Manage vaults*, *Settings*), lue le 2026-11-26 :
 - **Core plugins → Templates** activé, **Template folder location** = `templates`. Les modèles utilisent `{{title}}` (nom du fichier) et `{{date:YYYY-MM-DD}}` (format personnalisé supporté). Insertion : commande **Templates: Insert template** ;
 - **Files and links → Default location for new notes** = **In the folder specified below** → `private`. Toute nouvelle note naît donc en brouillon, ni publiée ni commitée. Une fois prête, on la déplace dans son domaine ;
+- **Files and links → Default location for new attachments** = **Same folder as current file** (depuis le 2026-12-27). Une image collée dans un brouillon reste ainsi dans `private/`. Avec la valeur par défaut (racine du coffre), elle serait publiée au prochain `sync`. Au moment de publier une fiche, déplacer ses images avec elle ;
 - **Files and links → New link format** = **Shortest path when possible**, ce qui correspond à `markdownLinkResolution: shortest` dans Quartz. **Use Wikilinks** reste activé ;
 - `{{title}}` reprend le nom du fichier (minuscules, tirets) : remplacer le `title` par un vrai titre après l'insertion du modèle ;
 - `content/.obsidian/` est exclu de git (`.gitignore`) et du site (`ignorePatterns`).
-- configuration constatée dans `content/.obsidian/` (synchronisée par Dropbox) : `templates.json` → `folder: templates` ; `app.json` → `newFileLocation: folder`, `newFileFolderPath: private`. Le format de lien suit les valeurs par défaut d'Obsidian ;
+- configuration constatée dans `content/.obsidian/` (synchronisée par Dropbox) : `templates.json` → `folder: templates` ; `app.json` → `newFileLocation: folder`, `newFileFolderPath: private`, `attachmentFolderPath: ./`. Le format de lien suit les valeurs par défaut d'Obsidian ;
 - **attention aux plugins qui ont leur propre dossier** : ils ne suivent pas « Default location for new notes ». Leurs fichiers créés hors de `private/` seraient publiés. *Daily notes* a été désactivé pour cette raison (2026-11-26). Avant un `npx quartz sync`, `git status` montre ce qui va partir.
 
 ## Pages HTML
