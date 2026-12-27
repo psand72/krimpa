@@ -26,7 +26,7 @@ Le dossier est dans Dropbox, par choix. `node_modules/` et `.quartz/` (plugins) 
 ## Commandes
 
 Au quotidien :
-- `npx quartz build --serve` : construit le site et le sert en local pour vérifier ;
+- `npx quartz build --serve --port 8090 --wsPort 3091` : construit le site et le sert sur http://localhost:8090 pour vérifier. Toujours utiliser le port **8090** pour ce projet (décision du 2026-12-27), pas le port 8080 par défaut, occupé par un autre programme sur la première machine ;
 - `npx quartz sync` : commit + push, ce qui déclenche la reconstruction par GitHub Actions. Vérifié en v5 le 2026-12-03 (commit, pull de `origin v5`, push, puis déploiement réussi). `-m "message"` remplace le message par défaut. Pour suivre le déploiement : `gh run list -R psand72/krimpa`. Sans `-R`, `gh` interroge le remote `upstream` (`jackyzha0/quartz`).
 
 Sur une nouvelle machine, ou si `node_modules/` est absent (Node ≥ 22.22, imposé par `engine-strict`) :
@@ -118,7 +118,7 @@ Choix validés par l'utilisateur le 2026-11-26, après essai en local :
   - page à 1 900 px au plus, au lieu de 1 500 px (`base.scss`) ;
   - texte de la fiche en pleine largeur. AnuPpuccin le limitait à 700 px (`.markdown-preview-view { max-width: var(--file-line-width) }`) ;
 - `custom.scss` fait partie de l'arborescence de Quartz. Un `npx quartz upgrade` pourrait y provoquer un conflit git, facile à résoudre ;
-- pour tester un réglage d'apparence : `npx quartz build --serve --port 8090 --wsPort 3091`. Le port 8080 par défaut est occupé sur cette machine par un autre programme.
+- pour tester un réglage d'apparence : servir le site en local sur le port 8090 (voir « Commandes »).
 
 ## Taille des fichiers et limites GitHub
 
